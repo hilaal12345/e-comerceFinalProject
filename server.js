@@ -1,0 +1,56 @@
+// const express = require("express")
+// const mongoose = require("mongoose")
+// require("dotenv").config()
+// const cors = require("cors")
+// const productRouter = require("./Router/productRouter")
+// const customerRouter = require("./Router/customerRoutes")
+// const orderROuter = require("./Router/orderRouter")
+
+
+// const app = express()
+// const PORT = process.env.port || 5000
+
+// app.use(express.json())
+// app.use(cors())
+
+// app.use(productRouter)
+// app.use(customerRouter)
+// app.use(orderROuter)
+
+// mongoose.connect(process.env.db_url)
+//     .then(() => console.log("sucess  connected"))
+//     .catch(err => console.error(err))
+
+// app.use("/allImages", express.static("images"))
+
+// app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
+const express = require("express");
+const mongoose = require("mongoose");
+require("dotenv").config();
+const cors = require("cors");
+
+const productRouter = require("./router/productRouter");
+const customerRouter = require("./router/customerRoutes");
+const orderRouter = require("./router/orderRouter");
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(express.json());
+app.use(cors());
+
+app.use(productRouter);
+app.use(customerRouter);
+app.use(orderRouter);
+
+mongoose.connect(process.env.DB_URL)
+  .then(() => console.log("✅ MongoDB connected"))
+  .catch(err => console.error("❌ MongoDB error:", err));
+
+app.get("/", (req, res) => {
+  res.send("Backend is working ✅");
+});
+
+app.use("/allImages", express.static("images"));
+
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
